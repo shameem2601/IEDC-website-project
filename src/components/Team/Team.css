@@ -1,0 +1,83 @@
+.team-section {
+  background: var(--color-bg-light);
+}
+
+.team-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.team-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.top-level .team-card {
+  width: 250px;
+}
+
+.core-level .team-card {
+  width: 220px;
+}
+
+.general-level .team-card {
+  width: 180px;
+}
+
+.team-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.team-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+  transform: perspective(1000px) rotateX(0) rotateY(0);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-card:hover .team-photo-wrap {
+  transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.team-photo-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-glass-bg);
+  border: 1px solid var(--color-glass-border);
+  transition: transform var(--transition-normal);
+}
+
+.team-card:hover .team-photo-placeholder,
+.team-card:hover .team-photo-img {
+  transform: scale(1.05);
+}
+
+.team-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-normal);
+}
+
+.team-name {
+  font-size: 1.125rem;
+  margin-bottom: 2px;
+}
+
+.general-level .team-name {
+  font-size: 1rem;
+}
+
+.team-role {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}

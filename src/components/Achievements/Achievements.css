@@ -1,0 +1,65 @@
+.achievements-section {
+  position: relative;
+  background: var(--color-bg-dark);
+}
+
+.achievements-glow {
+  top: 50%;
+  right: 10%;
+  transform: translateY(-50%);
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-glass-border);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--space-6);
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-marker {
+  position: absolute;
+  left: calc(var(--space-4) * -1 - 7px);
+  top: 10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent-amber);
+  box-shadow: 0 0 10px var(--color-accent-amber);
+}
+
+.timeline-content {
+  padding: var(--space-4);
+  border-left: 2px solid transparent;
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.timeline-content:hover {
+  border-left-color: var(--color-accent-amber);
+  transform: translateX(5px);
+}
+
+.timeline-year {
+  color: var(--color-accent-amber);
+  font-weight: var(--font-weight-bold);
+  font-size: 1.125rem;
+  margin-bottom: var(--space-1);
+}
+
+.timeline-title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.timeline-desc {
+  margin-bottom: 0;
+}
