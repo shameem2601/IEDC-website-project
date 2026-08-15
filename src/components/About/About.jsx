@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { stats } from '../../data/content';
 
-const CountUp = ({ target, duration = 2000 }) => {
+const CountUp = ({ target, suffix = '', duration = 2000 }) => {
   const [count, setCount] = useState(0);
   const elementRef = useRef(null);
 
@@ -43,7 +44,7 @@ const CountUp = ({ target, duration = 2000 }) => {
     return () => observer.disconnect();
   }, [target, duration]);
 
-  return <span ref={elementRef}>{count}{target > 10 ? '+' : ''}</span>;
+  return <span ref={elementRef}>{count}{suffix}</span>;
 };
 
 const About = () => {
@@ -52,38 +53,18 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16 reveal">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Empowering Creators</h2>
-          <p className="text-secondary text-lg">We bridge the gap between academic learning and industry demands, fostering a culture of rapid prototyping, strategic thinking, and bold execution.</p>
+          <p className="text-secondary text-lg">We bridge the gap between academic learning and industry demands, fostering a culture of innovation, strategic thinking, and collaboration.</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 reveal delay-100">
-          {/* Stat Card 1 */}
-          <div className="glass-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-transform border border-transparent hover:border-orange/20">
-            <div className="text-4xl md:text-5xl font-extrabold text-gradient mb-2">
-              <CountUp target={500} />
+          {stats.map((stat) => (
+            <div key={stat.id} className="glass-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-transform border border-transparent hover:border-orange/20">
+              <div className="text-4xl md:text-5xl font-extrabold text-gradient mb-2">
+                <CountUp target={stat.value} suffix={stat.suffix} />
+              </div>
+              <div className="text-sm font-semibold text-secondary uppercase tracking-wider">{stat.label}</div>
             </div>
-            <div className="text-sm font-semibold text-secondary uppercase tracking-wider">Active Members</div>
-          </div>
-          {/* Stat Card 2 */}
-          <div className="glass-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-transform border border-transparent hover:border-orange/20">
-            <div className="text-4xl md:text-5xl font-extrabold text-gradient mb-2">
-              <CountUp target={120} />
-            </div>
-            <div className="text-sm font-semibold text-secondary uppercase tracking-wider">Events Hosted</div>
-          </div>
-          {/* Stat Card 3 */}
-          <div className="glass-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-transform border border-transparent hover:border-orange/20">
-            <div className="text-4xl md:text-5xl font-extrabold text-gradient mb-2">
-              <CountUp target={45} />
-            </div>
-            <div className="text-sm font-semibold text-secondary uppercase tracking-wider">Startups Incubated</div>
-          </div>
-          {/* Stat Card 4 */}
-          <div className="glass-card p-8 rounded-3xl text-center hover:-translate-y-1 transition-transform border border-transparent hover:border-orange/20">
-            <div className="text-4xl md:text-5xl font-extrabold text-gradient mb-2">
-              <CountUp target={8} />
-            </div>
-            <div className="text-sm font-semibold text-secondary uppercase tracking-wider">Years Active</div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

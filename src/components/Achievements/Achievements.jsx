@@ -1,4 +1,5 @@
-import { Trophy, CircleDollarSign } from 'lucide-react';
+import { Trophy, Star } from 'lucide-react';
+import { achievements } from '../../data/content';
 
 const Achievements = () => {
   return (
@@ -10,37 +11,25 @@ const Achievements = () => {
       </svg>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="reveal">
-            <h2 className="text-3xl md:text-5xl font-extrabold mb-6">A Legacy of <br/>Execution.</h2>
-            <p className="text-lg text-secondary mb-8">We don't just talk about ideas. Our members consistently build award-winning products and secure real funding.</p>
-            
-            <ul className="space-y-6">
-              <li className="flex gap-4 items-start">
+        <div className="text-center max-w-3xl mx-auto mb-16 reveal">
+          <h2 className="text-3xl md:text-5xl font-extrabold mb-6">Our Milestones</h2>
+          <p className="text-lg text-secondary">Key moments in our journey of fostering innovation and entrepreneurship on campus.</p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8 reveal delay-200">
+          {achievements.map((item) => (
+            <div key={item.id} className="glass-card p-8 rounded-3xl relative overflow-hidden group hover:-translate-y-1 transition-transform">
+              <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm text-orange">
                   <Trophy className="w-5 h-5" strokeWidth={2} />
                 </div>
-                <div>
-                  <h4 className="font-bold text-lg">National Hackathon Winners</h4>
-                  <p className="text-sm text-secondary">Secured 1st place at Smart India Hackathon 2025.</p>
-                </div>
-              </li>
-              <li className="flex gap-4 items-start">
-                <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm text-orange">
-                  <CircleDollarSign className="w-5 h-5" strokeWidth={2} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg">$250k+ Seed Funding</h4>
-                  <p className="text-sm text-secondary">Raised by 3 campus startups in the last academic year.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-          
-          <div className="grid grid-cols-2 gap-4 reveal delay-200">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Team collaborating" className="rounded-3xl object-cover h-64 w-full shadow-lg" />
-            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Pitching" className="rounded-3xl object-cover h-64 w-full shadow-lg mt-8" />
-          </div>
+                <span className="text-sm font-bold text-orange">{item.year}</span>
+              </div>
+              <h4 className="font-bold text-lg mb-2">{item.title}</h4>
+              <p className="text-sm text-secondary">{item.description}</p>
+              <div className="h-1 w-0 bg-[image:var(--background-image-gradient-signature)] absolute bottom-0 left-0 group-hover:w-full transition-all duration-300"></div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

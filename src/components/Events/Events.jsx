@@ -1,16 +1,28 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { client, urlFor } from '../../sanity/client';
+import EventGalleryModal from './EventGalleryModal';
 
 const Events = () => {
   const [filter, setFilter] = useState('upcoming');
   const [eventsData, setEventsData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [selectedEvent, setSelectedEvent] = useState(null);
 
   useEffect(() => {
     const fetchEvents = async () => {
       try {
-        const data = await client.fetch(`*[_type == "event"] | order(date asc)`);
+        // Fetch events including gallery images array
+        const data = await client.fetch(`*[_type == "event"] | order(date asc) {
+          _id,
+          title,
+          date,
+          description,
+          status,
+          banner,
+          image,
+          gallery
+        }`);
         setEventsData(data);
         
         // Automatically switch to 'past' tab if there are no upcoming events
@@ -66,7 +78,15 @@ const Events = () => {
             {filteredEvents.map((event, index) => {
               const eventImage = event.banner || event.image;
               return (
-              <div key={event._id} className="group glass-card rounded-3xl overflow-hidden cursor-pointer flex flex-col">
+              <div
+                key={event._id}
+                className="group glass-card rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                onClick={() => setSelectedEvent(event)}
+                role="button"
+                tabIndex={0}
+                aria-label={`View gallery for ${event.title}`}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setSelectedEvent(event); }}
+              >
                 <div className="h-48 bg-gray-200 relative overflow-hidden shrink-0">
                   {eventImage ? (
                     <img 
@@ -82,13 +102,23 @@ const Events = () => {
                   <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-orange">
                     {event.date || 'TBA'}
                   </div>
+                  {/* Gallery indicator badge */}
+                  {event.gallery && event.gallery.length > 0 && (
+                    <div className="absolute bottom-4 left-4 bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-white flex items-center gap-1.5">
+                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M3 15l5-5 4 4 4-4 5 5" />
+                      </svg>
+                      {event.gallery.length}+ photos
+                    </div>
+                  )}
                 </div>
                 <div className="p-6 relative flex flex-col flex-grow">
                   <div className="absolute top-0 left-0 w-full h-1 bg-[image:var(--background-image-gradient-signature)] scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                   <h3 className="text-xl font-bold mb-2 group-hover:text-orange transition-colors">{event.title}</h3>
                   <p className="text-sm text-secondary mb-4 flex-grow">{event.description}</p>
                   <span className="text-sm font-semibold text-primary flex items-center gap-1 group-hover:gap-2 transition-all mt-auto">
-                    {filter === 'upcoming' ? 'Register Now' : 'View Recap'} <ArrowRight className="w-4 h-4" strokeWidth={2} />
+                    {filter === 'upcoming' ? 'Learn More' : 'View Gallery'} <ArrowRight className="w-4 h-4" strokeWidth={2} />
                   </span>
                 </div>
               </div>
@@ -97,6 +127,14 @@ const Events = () => {
           </div>
         )}
       </div>
+
+      {/* Gallery Modal */}
+      {selectedEvent && (
+        <EventGalleryModal
+          event={selectedEvent}
+          onClose={() => setSelectedEvent(null)}
+        />
+      )}
     </section>
   );
 };
