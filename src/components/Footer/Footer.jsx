@@ -37,7 +37,7 @@ const Footer = () => {
           <div>
             <h4 className="font-bold mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
             <ul className="space-y-2 text-sm text-secondary">
-              <li><a href="#" className="hover:text-orange transition-colors">College Website</a></li>
+              <li><a href="https://www.mtmcasc.ac.in/" target="_blank" rel="noopener noreferrer" className="hover:text-orange transition-colors">College Website</a></li>
               <li><Link to="/privacy-policy" className="hover:text-orange transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>Privacy Policy</Link></li>
               <li><Link to="/terms-and-conditions" className="hover:text-orange transition-colors" style={{ color: 'inherit', textDecoration: 'none' }}>Terms & Conditions</Link></li>
             </ul>
